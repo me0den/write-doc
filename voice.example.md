@@ -1,6 +1,6 @@
 # Voice
 
-Template voice profile. Copy it to `voice.local.md` and fill that in; the skill loads `voice.local.md` when it exists and falls back to this file. `voice.local.md` is gitignored, so your samples stay out of the repo and `git pull` never conflicts.
+Template voice profile. Copy it to `~/.config/write-doc/voice.md` and fill that in. The skill loads that file when it exists and falls back to this one. Your profile lives outside the skill folder, so updates never overwrite it and your samples never enter the repo.
 
 Keep the file to about one page. The skill reads all of it on every run.
 

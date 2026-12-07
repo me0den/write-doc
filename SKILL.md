@@ -7,10 +7,10 @@ description: Use whenever asked to write, draft, rewrite, edit or polish ANY doc
 
 Applies to every document-writing request. Skip only for code, commit messages under one line, or chat replies.
 
-Reference files (read when the step needs them):
+Reference files sit in this skill's folder, the folder that holds this SKILL.md (read them when the step needs them):
 - `banned-words.md` - words never to use
 - `banned-patterns.md` - sentence/structure patterns never to use
-- Voice file: `voice.local.md` (the user's own rules and samples). If it does not exist, use `voice.example.md` (generic defaults)
+- Voice file: `~/.config/write-doc/voice.md` (the user's own rules and samples, kept outside the skill folder so updates never touch it). If it does not exist, use `voice.example.md` (generic defaults)
 - `scripts/lint.sh <file>` - mechanical scan for banned words/patterns
 
 ## Step 0: Brief (do not skip)
@@ -46,8 +46,10 @@ Fix each red-pen flag (cut, make specific, or add the missing evidence). Re-run 
 Edits in step 4 reintroduce AI-isms. Run humanize again, then:
 
 ```
-~/.claude/skills/write-doc/scripts/lint.sh <file>
+<skill folder>/scripts/lint.sh <file>
 ```
+
+`<skill folder>` is the folder that holds this SKILL.md. Use its absolute path; do not assume `~/.claude/skills`.
 
 Fix every hit (rewrite the sentence, do not swap in a synonym from the same family). Re-run until clean. For docs not in a file, lint by writing to the scratchpad first.
 
@@ -69,4 +71,4 @@ Return the document, then a 3-line note max: unverified items, `[NEEDS]` gaps, a
 - Light mode for short items (Slack post, short email): steps 0,1,2,5,6 inline, no loop output shown.
 - Do not tell the user the text is "AI-free". Just make it good.
 - Do not add content to dodge the lint. Cutting beats rewording.
-- When the user corrects the style of your output, offer to add a one-line rule under `## Corrections` in `voice.local.md` (create it from `voice.example.md` if missing). Never edit `voice.example.md` for one user's preferences.
+- When the user corrects the style of your output, offer to add a one-line rule under `## Corrections` in `~/.config/write-doc/voice.md` (create it from `voice.example.md` if missing). Never edit `voice.example.md` for one user's preferences.

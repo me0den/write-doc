@@ -1,0 +1,22 @@
+{
+  "name": "write-doc",
+  "description": "Writing pipeline for docs, specs, PR descriptions and posts: drafts, strips AI-sounding prose, lints against a ban list and fact-checks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "me0den",
+    "url": "https://github.com/me0den"
+  },
+  "homepage": "https://github.com/me0den/write-doc",
+  "repository": "https://github.com/me0den/write-doc",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "docs",
+    "editing",
+    "prose",
+    "style"
+  ],
+  "skills": [
+    "./"
+  ]
+}

@@ -1,16 +1,32 @@
 # write-doc
 
-A Claude Code skill for writing documents: specs, RFCs, PR descriptions, READMEs, runbooks, emails, Slack posts, reports.
+An agent skill for writing documents: specs, RFCs, PR descriptions, READMEs, runbooks, emails, Slack posts, reports.
 
 It runs each draft through a fixed pipeline: brief, draft, strip AI-isms, red-pen, fix loop, ban-list lint, fact-check, final read. The goal is text that is specific, accurate and sounds like you.
 
 ## Install
 
+**Claude Code plugin:**
+
+```text
+/plugin marketplace add me0den/write-doc
+/plugin install write-doc@write-doc
+```
+
+**Codex and other agents** (uses the [Skills CLI](https://skills.sh)):
+
+```bash
+npx skills add me0den/write-doc --global --agent codex
+npx skills add me0den/write-doc --global --agent '*'   # every supported agent
+```
+
+**By hand:** clone the repo into your agent's skill folder, for example:
+
 ```bash
 git clone https://github.com/me0den/write-doc ~/.claude/skills/write-doc
 ```
 
-Claude Code picks it up on the next session. To make it the default for all prose, add a line like this to `~/.claude/CLAUDE.md`:
+To make it the default for all prose in Claude Code, add a line like this to `~/.claude/CLAUDE.md`:
 
 ```
 For any request to write or polish a document, invoke the write-doc skill first.
@@ -23,8 +39,8 @@ For any request to write or polish a document, invoke the write-doc skill first.
 | `SKILL.md` | The pipeline Claude follows |
 | `banned-words.md` | Words and phrases to avoid; the linter reads every backticked term |
 | `banned-patterns.md` | Sentence and structure patterns to avoid |
-| `voice.example.md` | Template voice profile and generic defaults; the fallback when you have no `voice.local.md` |
-| `voice.local.md` | Your own voice profile (you create it; gitignored) |
+| `voice.example.md` | Template voice profile and generic defaults; the fallback when you have no profile of your own |
+| `.claude-plugin/` | Claude Code plugin and marketplace manifests |
 | `scripts/lint.sh` | Scans a file for banned words and patterns, exits 1 on any hit |
 
 ## Set up your voice
@@ -32,11 +48,11 @@ For any request to write or polish a document, invoke the write-doc skill first.
 Without a voice profile the skill uses the generic defaults in `voice.example.md`. To make the output sound like you:
 
 ```bash
-cd ~/.claude/skills/write-doc
-cp voice.example.md voice.local.md
+mkdir -p ~/.config/write-doc
+curl -o ~/.config/write-doc/voice.md https://raw.githubusercontent.com/me0den/write-doc/main/voice.example.md
 ```
 
-Then fill in `voice.local.md`:
+Then fill in `~/.config/write-doc/voice.md`:
 
 1. Paste 2-3 pieces you wrote yourself, of different types, under `## Samples`.
 2. Ask Claude to read them and list your habits under `## Rules from samples`.
@@ -44,7 +60,7 @@ Then fill in `voice.local.md`:
 4. Add `## Per-doc-type notes` only where your style differs by document type.
 5. Every few months, delete rules that contradict each other or that you no longer follow.
 
-`voice.local.md` is gitignored, so `git pull` updates the skill without touching your profile.
+The profile lives outside the skill folder, so plugin updates and `git pull` never touch it, and it never ends up in a repo.
 
 ## Example
 
@@ -59,8 +75,10 @@ If the source material has no latency numbers, the skill writes `[NEEDS: p99 bef
 
 ## Lint a file by hand
 
+From the skill's folder:
+
 ```bash
-~/.claude/skills/write-doc/scripts/lint.sh draft.md
+scripts/lint.sh draft.md
 ```
 
 Lines containing `lint-ok` are skipped, for quotes or code identifiers that match a banned term.

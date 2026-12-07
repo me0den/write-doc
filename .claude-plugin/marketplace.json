@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "write-doc",
+  "owner": {
+    "name": "me0den",
+    "url": "https://github.com/me0den"
+  },
+  "description": "Install write-doc as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "write-doc",
+      "source": "./",
+      "description": "Writing pipeline for docs, specs, PR descriptions and posts: drafts, strips AI-sounding prose, lints against a ban list and fact-checks.",
+      "license": "MIT",
+      "keywords": [
+        "writing",
+        "docs",
+        "editing",
+        "prose",
+        "style"
+      ]
+    }
+  ]
+}
