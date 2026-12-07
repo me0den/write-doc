@@ -33,3 +33,7 @@ For any request to write or polish a document, invoke the write-doc skill first.
 ```
 
 Lines containing `lint-ok` are skipped, for quotes or code identifiers that match a banned term.
+
+## License
+
+MIT. See `LICENSE`.
