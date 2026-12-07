@@ -13,6 +13,20 @@ Reference files sit in this skill's folder, the folder that holds this SKILL.md 
 - Voice file: `~/.config/write-doc/voice.md` (the user's own rules and samples, kept outside the skill folder so updates never touch it). If it does not exist, use `voice.example.md` (generic defaults)
 - `scripts/lint.sh <file>` - mechanical scan for banned words/patterns
 
+## Modes
+
+Pick one from the request:
+
+- **New document:** run Steps 0-7.
+- **Edit an existing document** ("polish", "fix", "clean up" a file or pasted text):
+  - Read the whole document before editing, even one you wrote earlier in the session.
+  - Step 0: take audience and purpose from the document itself. Ask only if it gives no clue.
+  - Skip Step 1. Keep the structure, headings, order, decisions and every claim. Change a line only when a step flags it; leave lines that pass.
+  - Never change code blocks, inline code, commands, paths, URLs and link targets, quotations, data tables, frontmatter or generated sections.
+  - Edit the file in place, so `git diff` shows the changes. For pasted text, return the edited text.
+  - Deliver: what changed in a few lines (kinds of edits, roughly how many lines), then unverified claims and `[NEEDS]` gaps. Do not paste a whole edited file back.
+- **Review only** ("review", "check", "what is wrong with"): run the lint, Step 3 red-pen and Step 6 fact-check, then list findings with line numbers, worst first. Do not edit.
+
 ## Step 0: Brief (do not skip)
 
 Settle, from context first, ask only if truly missing:
@@ -51,7 +65,7 @@ Edits in step 4 reintroduce AI-isms. Run humanize again, then:
 
 `<skill folder>` is the folder that holds this SKILL.md. Use its absolute path; do not assume `~/.claude/skills`.
 
-Fix every hit (rewrite the sentence, do not swap in a synonym from the same family). Re-run until clean. For docs not in a file, lint by writing to the scratchpad first.
+Fix every hit (rewrite the sentence, do not swap in a synonym from the same family). Re-run until clean. The lint skips fenced code blocks, inline code and lines containing `lint-ok`. A hit on a proper noun, a term of art or a verbatim quote (a team called Beacon, an agent harness, the owner's own words) is not a fix: leave the text and add `<!-- lint-ok -->` to that line. For docs not in a file, lint by writing to the scratchpad first.
 
 ## Step 6: Fact-check
 
@@ -63,7 +77,7 @@ Read once as the target reader, cold. Check: does every section serve the stated
 
 ## Deliver
 
-Return the document, then a 3-line note max: unverified items, `[NEEDS]` gaps, assumptions made. No pipeline narration, no "here is your polished doc" fluff.
+For a new document, return it, then a 3-line note max: unverified items, `[NEEDS]` gaps, assumptions made. No pipeline narration, no "here is your polished doc" fluff.
 
 ## Rules
 

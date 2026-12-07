@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # Scan a text file for banned words/patterns. Exit 1 if any hit.
-# Lines containing "lint-ok" are skipped.
+# Skips lines containing "lint-ok", fenced code blocks and inline `code`.
+# Skipped text is blanked, not removed, so reported line numbers match the file.
 set -u
 file="${1:?usage: lint.sh <file>}"
 dir="$(cd "$(dirname "$0")/.." && pwd)"
 hits=0
 
-body="$(grep -v 'lint-ok' "$file")"
+body="$(awk '
+  /^[[:space:]]*(```|~~~)/ { fence = !fence; print ""; next }
+  fence || /lint-ok/       { print ""; next }
+  { gsub(/`[^`]*`/, ""); print }
+' "$file")"
 
 # Banned words/phrases: every `backticked` term in banned-words.md
 while IFS= read -r term; do

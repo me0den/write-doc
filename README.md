@@ -62,6 +62,14 @@ Then fill in `~/.config/write-doc/voice.md`:
 
 The profile lives outside the skill folder, so plugin updates and `git pull` never touch it, and it never ends up in a repo.
 
+## Use it
+
+| You ask | The skill |
+| --- | --- |
+| "Write a runbook for the cache failover" | Runs the full pipeline and writes a new doc |
+| "Polish docs/runbook.md" | Edits the file in place: prose only, structure and claims kept, code and links untouched; then lists what changed |
+| "Review docs/runbook.md with write-doc" | Reports lint hits, weak lines and unverifiable claims with line numbers; edits nothing |
+
 ## Example
 
 A release-note draft, before and after the pipeline:
@@ -81,7 +89,7 @@ From the skill's folder:
 scripts/lint.sh draft.md
 ```
 
-Lines containing `lint-ok` are skipped, for quotes or code identifiers that match a banned term.
+The linter skips fenced code blocks, inline code and lines containing `lint-ok`. Add `<!-- lint-ok -->` to a line where a banned word is a quote, a name or a technical term. Reported line numbers match the file.
 
 ## License
 

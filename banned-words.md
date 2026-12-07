@@ -16,4 +16,4 @@ One per line group. scripts/lint.sh reads the backticked terms (case-insensitive
 
 ## Notes
 - Plain words win: use, help, important, key, show, start, handle.
-- A banned word in a direct quote or a code identifier is fine. Mark with `<!-- lint-ok -->` on that line.
+- Code blocks and inline code are skipped automatically. A banned word in a direct quote, a proper noun or a term of art is fine: mark that line with `<!-- lint-ok -->`.
