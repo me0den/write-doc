@@ -23,8 +23,28 @@ For any request to write or polish a document, invoke the write-doc skill first.
 | `SKILL.md` | The pipeline Claude follows |
 | `banned-words.md` | Words and phrases to avoid; the linter reads every backticked term |
 | `banned-patterns.md` | Sentence and structure patterns to avoid |
-| `voice.md` | Your voice rules; paste 2-3 of your own writing samples here |
+| `voice.example.md` | Template voice profile and generic defaults; the fallback when you have no `voice.local.md` |
+| `voice.local.md` | Your own voice profile (you create it; gitignored) |
 | `scripts/lint.sh` | Scans a file for banned words and patterns, exits 1 on any hit |
+
+## Set up your voice
+
+Without a voice profile the skill uses the generic defaults in `voice.example.md`. To make the output sound like you:
+
+```bash
+cd ~/.claude/skills/write-doc
+cp voice.example.md voice.local.md
+```
+
+Then fill in `voice.local.md`:
+
+1. Paste 2-3 pieces you wrote yourself, of different types, under `## Samples`.
+2. Ask Claude to read them and list your habits under `## Rules from samples`.
+3. Each time you rewrite the skill's output, add one line under `## Corrections`. The skill offers to do this when you correct it. Over time this section matters most.
+4. Add `## Per-doc-type notes` only where your style differs by document type.
+5. Every few months, delete rules that contradict each other or that you no longer follow.
+
+`voice.local.md` is gitignored, so `git pull` updates the skill without touching your profile.
 
 ## Example
 

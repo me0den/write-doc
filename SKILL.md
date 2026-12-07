@@ -10,7 +10,7 @@ Applies to every document-writing request. Skip only for code, commit messages u
 Reference files (read when the step needs them):
 - `banned-words.md` - words never to use
 - `banned-patterns.md` - sentence/structure patterns never to use
-- `voice.md` - user's voice rules and writing samples
+- Voice file: `voice.local.md` (the user's own rules and samples). If it does not exist, use `voice.example.md` (generic defaults)
 - `scripts/lint.sh <file>` - mechanical scan for banned words/patterns
 
 ## Step 0: Brief (do not skip)
@@ -20,14 +20,14 @@ Settle, from context first, ask only if truly missing:
 - Purpose in one sentence
 - Format and length
 - Source material for facts (code, tickets, docs). Never invent facts; list what you do not know.
-- Voice: load `voice.md`. If the user supplied samples, match them.
+- Voice: load the voice file. If it has samples or rules, match them. If you fell back to `voice.example.md`, say so once in the Deliver note.
 
 ## Step 1: Draft with constraints loaded
 
 Docs longer than one page open with an audience block right under the title, 2-3 lines:
 `**Audience:** ...` / `**Read this for:** ...` / `**Skim path:** <role> reads <section>` (only if readers differ). Short items (Slack, email) skip the block but still obey Step 0.
 
-Read `banned-words.md`, `banned-patterns.md`, `voice.md` BEFORE drafting. Write the draft already avoiding them. Lead with the point. Concrete nouns, numbers, names over abstractions. Short sentences, varied length. Write to a file when the doc is more than a few paragraphs.
+Read `banned-words.md`, `banned-patterns.md` and the voice file BEFORE drafting. Write the draft already avoiding them. Lead with the point. Concrete nouns, numbers, names over abstractions. Short sentences, varied length. Write to a file when the doc is more than a few paragraphs.
 
 ## Step 2: Humanize pass 1 (strip AI-isms)
 
@@ -57,7 +57,7 @@ Extract every checkable claim: numbers, dates, names, versions, file paths, API/
 
 ## Step 7: Anti-AI final read
 
-Read once as the target reader, cold. Check: does every section serve the stated audience, and does the audience block appear if required? Also: does it sound like the user's voice (`voice.md`)? Any paragraph that could appear in any other doc (generic)? Any sentence you would cut if paid per word? Fix, re-lint if edited.
+Read once as the target reader, cold. Check: does every section serve the stated audience, and does the audience block appear if required? Also: does it sound like the user's voice (the voice file)? Any paragraph that could appear in any other doc (generic)? Any sentence you would cut if paid per word? Fix, re-lint if edited.
 
 ## Deliver
 
@@ -69,3 +69,4 @@ Return the document, then a 3-line note max: unverified items, `[NEEDS]` gaps, a
 - Light mode for short items (Slack post, short email): steps 0,1,2,5,6 inline, no loop output shown.
 - Do not tell the user the text is "AI-free". Just make it good.
 - Do not add content to dodge the lint. Cutting beats rewording.
+- When the user corrects the style of your output, offer to add a one-line rule under `## Corrections` in `voice.local.md` (create it from `voice.example.md` if missing). Never edit `voice.example.md` for one user's preferences.
